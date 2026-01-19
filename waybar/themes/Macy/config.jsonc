@@ -1,0 +1,258 @@
+{
+  "reload_style_on_change": true,
+  "layer": "top",
+  "position": "top",
+  "spacing": 0,
+  "height": 28,
+  "margin-top": 4,
+  "margin-left": 8,
+  "margin-right": 8,
+  "modules-left": [
+    "custom/omarchy",
+    "custom/separator",
+    "hyprland/window"
+  ],
+  "modules-center": [
+    "hyprland/workspaces"
+  ],
+  "modules-right": [
+    "custom/voxtype",
+    "custom/screenrecording-indicator",
+    "custom/update",
+    "group/tray-expander",
+    "custom/separator-right",
+    "bluetooth",
+    "network",
+    "pulseaudio",
+    "custom/separator-right",
+    "clock",
+    "custom/separator-right",
+    "battery"
+  ],
+  "hyprland/window": {
+    "format": "<b>{class}</b>",
+    "max-length": 50,
+    "separate-outputs": true,
+    "rewrite": {
+      "": "Desktop",
+      "null": "Desktop",
+      "firefox": "Firefox",
+      "Firefox": "Firefox",
+      "firefox-esr": "Firefox",
+      "librewolf": "LibreWolf",
+      "chromium": "Chromium",
+      "google-chrome": "Chrome",
+      "brave-browser": "Brave",
+      "code-url-handler": "Code",
+      "Code": "Code",
+      "code": "Code",
+      "vscodium": "VSCodium",
+      "kitty": "Terminal",
+      "Alacritty": "Terminal",
+      "alacritty": "Terminal",
+      "foot": "Terminal",
+      "footclient": "Terminal",
+      "wezterm": "Terminal",
+      "nautilus": "Files",
+      "thunar": "Files",
+      "Thunar": "Files",
+      "pcmanfm": "Files",
+      "dolphin": "Files",
+      "nemo": "Files",
+      "Spotify": "Spotify",
+      "spotify": "Spotify",
+      "discord": "Discord",
+      "Discord": "Discord",
+      "vesktop": "Discord",
+      "telegram-desktop": "Telegram",
+      "org.telegram.desktop": "Telegram",
+      "obsidian": "Obsidian",
+      "Obsidian": "Obsidian",
+      "Slack": "Slack",
+      "slack": "Slack",
+      "steam": "Steam",
+      "Steam": "Steam",
+      "vlc": "VLC",
+      "mpv": "MPV",
+      "gimp": "GIMP",
+      "Gimp": "GIMP",
+      "inkscape": "Inkscape",
+      "blender": "Blender",
+      "obs": "OBS Studio",
+      "com.obsproject.Studio": "OBS Studio",
+      "libreoffice-writer": "Writer",
+      "libreoffice-calc": "Calc",
+      "libreoffice-impress": "Impress",
+      "evince": "Document Viewer",
+      "org.gnome.Evince": "Document Viewer",
+      "eog": "Image Viewer",
+      "feh": "Image Viewer",
+      "imv": "Image Viewer",
+      "zathura": "Zathura",
+      "qBittorrent": "qBittorrent",
+      "transmission-gtk": "Transmission",
+      "gnome-calculator": "Calculator",
+      "pavucontrol": "Audio Settings",
+      "blueman-manager": "Bluetooth",
+      "nm-connection-editor": "Network Settings"
+    }
+  },
+  "hyprland/workspaces": {
+    "on-click": "activate",
+    "format": "{icon}",
+    "format-icons": {
+      "default": "󰧟",
+      "active": "󱓻",
+      "urgent": "󰊠",
+      "empty": "󰧟"
+    },
+    "persistent-workspaces": {
+      "1": [],
+      "2": [],
+      "3": [],
+      "4": [],
+      "5": []
+    }
+  },
+  "custom/omarchy": {
+    "format": "󰇄",
+    "on-click": "omarchy-menu",
+    "on-click-right": "xdg-terminal-exec",
+    "tooltip-format": "Applications"
+  },
+  "custom/separator": {
+    "format": "",
+    "tooltip": false
+  },
+  "custom/separator-right": {
+    "format": "",
+    "tooltip": false
+  },
+  "custom/update": {
+    "format": "󰚰",
+    "exec": "omarchy-update-available",
+    "on-click": "omarchy-launch-floating-terminal-with-presentation omarchy-update",
+    "tooltip-format": "Update Available",
+    "signal": 7,
+    "interval": 21600
+  },
+  "clock": {
+    "format": "{:%a %d %b  %H:%M}",
+    "format-alt": "{:%A, %B %d, %Y  %H:%M:%S}",
+    "tooltip-format": "<tt><small>{calendar}</small></tt>",
+    "calendar": {
+      "mode": "year",
+      "mode-mon-col": 3,
+      "weeks-pos": "right",
+      "on-scroll": 1,
+      "format": {
+        "months": "<span color='#ffffff'><b>{}</b></span>",
+        "days": "<span color='#888888'>{}</span>",
+        "weeks": "<span color='#666666'>W{}</span>",
+        "weekdays": "<span color='#ffffff'><b>{}</b></span>",
+        "today": "<span color='#88c0d0'><b><u>{}</u></b></span>"
+      }
+    },
+    "on-click-right": "omarchy-launch-floating-terminal-with-presentation omarchy-tz-select"
+  },
+  "network": {
+    "format-icons": ["󰤯", "󰤟", "󰤢", "󰤥", "󰤨"],
+    "format": "{icon}",
+    "format-wifi": "{icon}",
+    "format-ethernet": "󰈀",
+    "format-disconnected": "󰤭",
+    "tooltip-format-wifi": "{essid}\nSignal: {signalStrength}%\nIP: {ipaddr}\n󰇚 {bandwidthDownBytes}  󰕒 {bandwidthUpBytes}",
+    "tooltip-format-ethernet": "Ethernet\nIP: {ipaddr}\n󰇚 {bandwidthDownBytes}  󰕒 {bandwidthUpBytes}",
+    "tooltip-format-disconnected": "No Connection",
+    "interval": 3,
+    "on-click": "omarchy-launch-wifi"
+  },
+  "battery": {
+    "format": "{icon}",
+    "format-discharging": "{icon} {capacity}%",
+    "format-charging": "󰂄 {capacity}%",
+    "format-plugged": "󰂄",
+    "format-full": "󰁹",
+    "format-icons": {
+      "default": ["󰂎", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"]
+    },
+    "tooltip-format": "Battery: {capacity}%\nTime: {time}\nPower: {power:.1f}W",
+    "interval": 5,
+    "on-click": "omarchy-menu power",
+    "states": {
+      "warning": 25,
+      "critical": 10
+    }
+  },
+  "bluetooth": {
+    "format": "󰂯",
+    "format-off": "󰂲",
+    "format-disabled": "󰂲",
+    "format-connected": "󰂱 {num_connections}",
+    "format-no-controller": "",
+    "tooltip-format": "Bluetooth: {status}",
+    "tooltip-format-connected": "{device_enumerate}",
+    "tooltip-format-enumerate-connected": "{device_alias}",
+    "on-click": "omarchy-launch-bluetooth"
+  },
+  "pulseaudio": {
+    "format": "{icon}",
+    "format-bluetooth": "󰂰",
+    "format-bluetooth-muted": "󰂲",
+    "on-click": "omarchy-launch-audio",
+    "on-click-right": "pamixer -t",
+    "on-scroll-up": "pamixer -i 5",
+    "on-scroll-down": "pamixer -d 5",
+    "tooltip-format": "Volume: {volume}%\nOutput: {desc}",
+    "scroll-step": 5,
+    "format-muted": "󰖁",
+    "format-icons": {
+      "headphone": "󰋋",
+      "headset": "󰋎",
+      "phone": "󰏲",
+      "portable": "󰏲",
+      "car": "󰄋",
+      "default": ["󰕿", "󰖀", "󰕾"]
+    }
+  },
+  "group/tray-expander": {
+    "orientation": "inherit",
+    "drawer": {
+      "transition-duration": 300,
+      "transition-left-to-right": false,
+      "children-class": "tray-child"
+    },
+    "modules": [
+      "custom/expand-icon",
+      "tray"
+    ]
+  },
+  "custom/expand-icon": {
+    "format": "󰅮",
+    "tooltip-format": "System Tray"
+  },
+  "custom/screenrecording-indicator": {
+    "on-click": "omarchy-cmd-screenrecord",
+    "exec": "$OMARCHY_PATH/default/waybar/indicators/screen-recording.sh",
+    "signal": 8,
+    "return-type": "json"
+  },
+  "custom/voxtype": {
+    "exec": "omarchy-voxtype-status",
+    "return-type": "json",
+    "format": "{icon}",
+    "format-icons": {
+      "idle": "",
+      "recording": "󰍬",
+      "transcribing": "󰔟"
+    },
+    "tooltip": true,
+    "on-click-right": "omarchy-voxtype-config",
+    "on-click": "omarchy-voxtype-model"
+  },
+  "tray": {
+    "icon-size": 15,
+    "spacing": 10,
+    "show-passive-items": true
+  }
+}

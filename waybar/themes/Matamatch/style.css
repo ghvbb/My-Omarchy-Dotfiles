@@ -1,0 +1,542 @@
+@import "../omarchy/current/theme/waybar.css";
+
+* {
+    background-color: transparent;
+    color: @foreground;
+    border: none;
+    border-radius: 0;
+    min-height: 0;
+    font-family: 'Google Sans Display';
+    font-size: 12px;
+    padding: 0;
+    margin: 0;
+}
+
+window#waybar {
+    background-color: @background;
+}
+
+window#waybar.hidden {
+    opacity: 0;
+}
+
+.modules-left {
+    margin-left: 10px;
+}
+
+.modules-center {
+    margin: 0 ;
+}
+
+.modules-right {
+    margin-right: 10px;
+}
+
+#workspaces {
+    background-color: alpha(@foreground, 0.04);
+    border-radius: 14px;
+    padding: 3px 6px;
+    margin: 5px 0;
+}
+
+#workspaces button {
+    all: initial;
+    font-family: 'Google Sans Display';
+    font-size: 10px;
+    font-weight: 500;
+    color: @foreground;
+    padding: 4px 10px;
+    margin: 0 2px;
+    border-radius: 10px;
+    background-color: transparent;
+    opacity: 0.3;
+    min-width: 14px;
+    transition: all 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+#workspaces button.empty {
+    opacity: 0.12;
+    padding: 4px 6px;
+    min-width: 8px;
+}
+
+#workspaces button.visible {
+    opacity: 0.45;
+    background-color: alpha(@foreground, 0.05);
+}
+
+#workspaces button.active {
+    opacity: 1;
+    background-color: @foreground;
+    color: @background;
+    padding: 4px 14px;
+    font-weight: 600;
+}
+
+#workspaces button.urgent {
+    opacity: 1;
+    background-color: #bf616a;
+    color: @background;
+    animation: urgent-glow 800ms ease-in-out infinite alternate;
+}
+
+@keyframes urgent-glow {
+    0% {
+        opacity: 0.6;
+        background-color: #bf616a;
+    }
+    100% {
+        opacity: 1;
+        background-color: #d08770;
+    }
+}
+
+#workspaces button:hover {
+    opacity: 0.65;
+    background-color: alpha(@foreground, 0.1);
+}
+
+#workspaces button.active:hover {
+    opacity: 1;
+    background-color: @foreground;
+}
+
+#custom-separator {
+    color: @foreground;
+    opacity: 0.15;
+    padding: 0 10px;
+    font-size: 14px;
+}
+
+#custom-omarchy {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 0 14px 0 10px;
+    margin-right: 4px;
+    opacity: 0.65;
+    letter-spacing: 0.3px;
+    transition: all 200ms ease;
+}
+
+#custom-omarchy:hover {
+    opacity: 1;
+}
+
+#custom-terminal,
+#custom-files,
+#custom-editor {
+    font-size: 13px;
+    padding: 0 9px;
+    opacity: 0.5;
+    transition: all 200ms ease;
+}
+
+#custom-terminal:hover,
+#custom-files:hover,
+#custom-editor:hover {
+    opacity: 1;
+}
+
+#custom-terminal:hover {
+    color: #a3be8c;
+}
+
+#custom-files:hover {
+    color: #ebcb8b;
+}
+
+#custom-editor:hover {
+    color: #88c0d0;
+}
+
+#clock {
+    font-weight: 500;
+    font-size: 12px;
+    padding: 0 12px;
+    opacity: 0.85;
+    letter-spacing: 0.2px;
+    transition: all 200ms ease;
+}
+
+#clock:hover {
+    opacity: 1;
+}
+
+#custom-cava {
+    font-family: monospace;
+    font-size: 9px;
+    letter-spacing: 0px;
+    padding: 0 10px;
+    opacity: 0.45;
+    min-width: 70px;
+    transition: opacity 200ms ease;
+}
+
+#custom-cava:hover {
+    opacity: 0.8;
+}
+
+#custom-media {
+    font-size: 11px;
+    padding: 0 14px;
+    opacity: 0.6;
+    min-width: 220px;
+    transition: all 200ms ease;
+}
+
+#custom-media:hover {
+    opacity: 1;
+}
+
+#custom-media.playing {
+    opacity: 0.8;
+}
+
+#custom-media.paused {
+    opacity: 0.4;
+}
+
+#custom-pomodoro {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 0 10px;
+    margin: 0 4px;
+    opacity: 0.65;
+    transition: all 200ms ease;
+}
+
+#custom-pomodoro:hover {
+    opacity: 1;
+}
+
+#custom-pomodoro.running {
+    color: #bf616a;
+    opacity: 0.9;
+    animation: pomodoro-tick 1s ease-in-out infinite;
+}
+
+@keyframes pomodoro-tick {
+    0% { opacity: 0.9; }
+    50% { opacity: 0.7; }
+    100% { opacity: 0.9; }
+}
+
+#custom-pomodoro.break {
+    color: #a3be8c;
+    opacity: 0.85;
+}
+
+#custom-voxtype {
+    font-size: 12px;
+    padding: 0 8px;
+    opacity: 0.5;
+    transition: all 200ms ease;
+}
+
+#custom-voxtype:hover {
+    opacity: 1;
+}
+
+#custom-voxtype.recording {
+    color: #bf616a;
+    opacity: 1;
+    animation: recording-pulse 600ms ease-in-out infinite alternate;
+}
+
+#custom-voxtype.transcribing {
+    color: #ebcb8b;
+    opacity: 0.85;
+    animation: transcribing-pulse 400ms ease-in-out infinite alternate;
+}
+
+@keyframes transcribing-pulse {
+    0% { opacity: 0.6; }
+    100% { opacity: 0.95; }
+}
+
+#custom-screenrecording-indicator {
+    font-size: 11px;
+    padding: 0 8px;
+    opacity: 0.4;
+    transition: all 200ms ease;
+}
+
+#custom-screenrecording-indicator:hover {
+    opacity: 0.8;
+}
+
+#custom-screenrecording-indicator.active {
+    color: #bf616a;
+    opacity: 1;
+    animation: recording-pulse 700ms ease-in-out infinite alternate;
+}
+
+@keyframes recording-pulse {
+    0% { opacity: 0.65; }
+    100% { opacity: 1; }
+}
+
+#custom-update {
+    font-size: 12px;
+    padding: 0 10px;
+    color: #a3be8c;
+    opacity: 0.7;
+    transition: all 200ms ease;
+}
+
+#custom-update:hover {
+    opacity: 1;
+}
+
+#custom-sysmon {
+    font-size: 12px;
+    padding: 0 10px;
+    opacity: 0.55;
+    transition: all 200ms ease;
+}
+
+#custom-sysmon:hover {
+    opacity: 1;
+    color: #88c0d0;
+}
+
+#tray {
+    padding: 0 6px;
+    margin-right: 6px;
+}
+
+#tray > .passive {
+    opacity: 0.4;
+}
+
+#tray > .active {
+    opacity: 1;
+}
+
+#tray > .needs-attention {
+    opacity: 1;
+    animation: attention-pulse 800ms ease-in-out infinite alternate;
+}
+
+@keyframes attention-pulse {
+    0% { opacity: 0.6; }
+    100% { opacity: 1; }
+}
+
+#custom-expand-icon {
+    font-size: 10px;
+    padding: 0 10px;
+    opacity: 0.4;
+    transition: all 250ms ease;
+}
+
+#custom-expand-icon:hover {
+    opacity: 0.8;
+}
+
+#bluetooth {
+    font-size: 13px;
+    padding: 0 9px;
+    opacity: 0.65;
+    transition: all 200ms ease;
+}
+
+#bluetooth:hover {
+    opacity: 1;
+}
+
+#bluetooth.off,
+#bluetooth.disabled {
+    opacity: 0.25;
+}
+
+#bluetooth.connected {
+    opacity: 0.85;
+    color: #88c0d0;
+}
+
+#network {
+    font-size: 13px;
+    padding: 0 9px;
+    opacity: 0.65;
+    transition: all 200ms ease;
+}
+
+#network:hover {
+    opacity: 1;
+}
+
+#network.disconnected {
+    opacity: 0.25;
+    color: #bf616a;
+}
+
+#network.wifi {
+    opacity: 0.75;
+}
+
+#network.ethernet {
+    opacity: 0.8;
+    color: #a3be8c;
+}
+
+#pulseaudio {
+    font-size: 13px;
+    padding: 0 9px;
+    opacity: 0.65;
+    transition: all 200ms ease;
+}
+
+#pulseaudio:hover {
+    opacity: 1;
+}
+
+#pulseaudio.muted {
+    opacity: 0.25;
+}
+
+#pulseaudio.bluetooth {
+    color: #88c0d0;
+}
+
+#battery {
+    font-size: 13px;
+    padding: 0 9px;
+    opacity: 0.7;
+    transition: all 200ms ease;
+}
+
+#battery:hover {
+    opacity: 1;
+}
+
+#battery.charging {
+    color: #a3be8c;
+    opacity: 0.85;
+}
+
+#battery.plugged {
+    color: #a3be8c;
+    opacity: 0.75;
+}
+
+#battery.full {
+    color: #a3be8c;
+    opacity: 0.65;
+}
+
+#battery.warning:not(.charging) {
+    color: #ebcb8b;
+    opacity: 0.9;
+}
+
+#battery.critical:not(.charging) {
+    color: #bf616a;
+    opacity: 1;
+    animation: battery-critical 800ms ease-in-out infinite alternate;
+}
+
+@keyframes battery-critical {
+    0% { opacity: 0.6; }
+    100% { opacity: 1; }
+}
+
+#custom-power {
+    font-size: 12px;
+    padding: 0 8px 0 10px;
+    margin-left: 4px;
+    color: @foreground;
+    opacity: 0.45;
+    transition: all 200ms ease;
+}
+
+#custom-power:hover {
+    opacity: 1;
+    color: #bf616a;
+}
+
+tooltip {
+    background-color: @background;
+    border: 1px solid alpha(@foreground, 0.08);
+    border-radius: 10px;
+    padding: 8px 12px;
+}
+
+tooltip label {
+    color: @foreground;
+    font-size: 11px;
+    opacity: 0.9;
+}
+
+label:focus {
+    background-color: transparent;
+}
+
+#group-tray-expander {
+    padding: 0;
+    margin: 0;
+}
+
+.tray-group-item {
+    padding: 0;
+    margin: 0;
+}
+
+menu {
+    background-color: @background;
+    border: 1px solid alpha(@foreground, 0.08);
+    border-radius: 10px;
+    padding: 6px;
+}
+
+menu menuitem {
+    padding: 4px 10px;
+    border-radius: 6px;
+    transition: all 150ms ease;
+}
+
+menu menuitem:hover {
+    background-color: alpha(@foreground, 0.08);
+}
+
+menu separator {
+    background-color: alpha(@foreground, 0.08);
+    margin: 4px 0;
+}
+
+progressbar {
+    background-color: alpha(@foreground, 0.1);
+    border-radius: 4px;
+}
+
+progressbar trough {
+    background-color: alpha(@foreground, 0.05);
+    border-radius: 4px;
+    min-height: 4px;
+}
+
+progressbar progress {
+    background-color: @foreground;
+    border-radius: 4px;
+    min-height: 4px;
+}
+
+scale trough {
+    background-color: alpha(@foreground, 0.1);
+    border-radius: 4px;
+    min-height: 4px;
+    min-width: 80px;
+}
+
+scale highlight {
+    background-color: @foreground;
+    border-radius: 4px;
+}
+
+scale slider {
+    background-color: @foreground;
+    border-radius: 50%;
+    min-height: 12px;
+    min-width: 12px;
+    margin: -4px 0;
+}

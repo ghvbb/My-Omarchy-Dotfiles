@@ -1,0 +1,130 @@
+{
+    "layer": "top",
+    "position": "top",
+    "height": 38,
+    "margin-top": 8,
+    "margin-left": 14,
+    "margin-right": 14,
+    "spacing": 0,
+    "reload_style_on_change": true,
+
+    "modules-left": [
+        "custom/omarchy",
+        "hyprland/workspaces"
+    ],
+    "modules-center": [
+        "custom/cava",
+        "custom/way"
+    ],
+    "modules-right": [
+        "network",
+        "bluetooth",
+        "pulseaudio",
+        "custom/power"
+    ],
+
+    "hyprland/workspaces": {
+        "format": "{icon}",
+        "format-icons": {
+            "1": "󰲠",
+            "2": "󰲢",
+            "3": "󰲤",
+            "4": "󰲦",
+            "5": "󰲨",
+            "active": "",
+            "urgent": "󰗖",
+            "default": "󰧞"
+        },
+        "on-click": "activate",
+        "on-scroll-up": "hyprctl dispatch workspace e-1",
+        "on-scroll-down": "hyprctl dispatch workspace e+1",
+        "all-outputs": true,
+        "sort-by-number": true,
+        "persistent-workspaces": {
+            "1": [],
+            "2": [],
+            "3": [],
+            "4": [],
+            "5": []
+        }
+    },
+
+    "custom/cava": {
+        "exec": "omarchy-cava-waybar",
+        "format": "{}",
+        "tooltip": false,
+        "layer": "overlay",
+        "on-click": "kitty --class floating-terminal -e cava",
+        "on-click-right": "kitty --class floating-terminal -e pulsemixer",
+        "on-click-middle": "kitty --class floating-terminal -e alsamixer"
+    },
+
+    "network": {
+        "format-wifi": "<span> </span>",
+        "format-ethernet": "󰈀",
+        "format-disconnected": "󰖪",
+        "tooltip-format-wifi": "  {essid}\n󰩟  {ipaddr}\n󱑽  {signalStrength}%\n󰁅  {bandwidthDownBits}\n󰁝  {bandwidthUpBits}",
+        "tooltip-format-ethernet": "󰈀  {ifname}\n󰩟  {ipaddr}\n󰁅  {bandwidthDownBits}\n󰁝  {bandwidthUpBits}",
+        "tooltip-format-disconnected": "󰖪  No connection",
+        "interval": 5,
+        "on-click": "omarchy-launch-wifi",
+        "on-click-right": "kitty --class floating-terminal -e nmtui"
+    },
+
+    "bluetooth": {
+        "format": "󰂯",
+        "format-on": "󰂯",
+        "format-connected": "󰂱 {num_connections}",
+        "format-disabled": "󰂲",
+        "format-off": "󰂲",
+        "tooltip-format": "󰂯  {status}",
+        "tooltip-format-on": "󰂯  {status}",
+        "tooltip-format-connected": "󰂱  Connected:\n{device_enumerate}",
+        "tooltip-format-enumerate-connected": "    {device_alias}",
+        "tooltip-format-enumerate-connected-battery": "    {device_alias}  󰁹 {device_battery_percentage}%",
+        "on-click": "omarchy-launch-bluetooth",
+        "on-click-right": "bluetoothctl power toggle"
+    },
+
+    "pulseaudio": {
+        "format": "{icon} {volume}%",
+        "format-muted": "󰝟",
+        "format-icons": {
+            "default": ["󰕿", "󰖀", "󰕾"],
+            "headphone": "󰋋",
+            "headset": "󰋎",
+            "speaker": "󰓃",
+            "hdmi": "󰡁"
+        },
+        "tooltip-format": "󰓃  {desc}\n{icon}  {volume}%",
+        "on-click": "omarchy-launch-audio",
+        "on-click-right": "pavucontrol",
+        "on-click-middle": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 50%",
+        "on-scroll-up": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 2%+",
+        "on-scroll-down": "wpctl set-volume @DEFAULT_AUDIO_SINK@ 2%-",
+        "scroll-step": 2,
+        "smooth-scrolling-threshold": 1,
+        "max-volume": 150
+    },
+   "custom/way": {
+    "exec": "~/.local/share/omarchy/bin/omarchy-waybar",
+    "return-type": "json",
+    "interval": 1,
+    "on-click": "~/.local/share/omarchy/bin/omarchy-waybar toggle",
+    "on-click-right": "~/.local/share/omarchy/bin/omarchy-waybar toggle",
+    "tooltip": true
+},
+    "custom/omarchy": {
+        "format": "Apps",
+        "tooltip": false,
+        "on-click": "omarchy-menu",
+        "on-click-right": "omarchy-launch-walker"
+    },
+
+    "custom/power": {
+        "format": "⏻",
+        "tooltip": false,
+        "on-click": "omarchy-menu power",
+        "on-click-right": "systemctl suspend"
+    }
+}

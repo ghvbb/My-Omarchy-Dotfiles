@@ -1,0 +1,217 @@
+@import "../omarchy/current/theme/waybar.css";
+
+/* ══════════════════════════════════════════════════════════
+   RESET & BASE
+   ══════════════════════════════════════════════════════════ */
+
+* {
+    border: none;
+    border-radius: 0;
+    font-family: 'Google Sans Display', sans-serif;
+    font-weight: bold;
+    font-size: 15px;
+    min-height: 0;
+    padding: 0;
+    margin: 0;
+}
+
+/* ══════════════════════════════════════════════════════════
+   WINDOW
+   ══════════════════════════════════════════════════════════ */
+
+window#waybar {
+    background: transparent;
+}
+
+/* ══════════════════════════════════════════════════════════
+   TOOLTIP
+   ══════════════════════════════════════════════════════════ */
+
+tooltip {
+    background: rgba(0, 0, 0, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+}
+
+tooltip label {
+    color: @foreground;
+    padding: 8px 12px;
+}
+
+/* ══════════════════════════════════════════════════════════
+   WORKSPACES
+   ══════════════════════════════════════════════════════════ */
+
+#workspaces {
+    background: rgba(0, 0, 0, 0.3);
+    margin: 10px 0 10px 15px;
+    padding: 5px 8px;
+    border-radius: 50px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+#workspaces button {
+    padding: 0 5px;
+    margin: 2px 3px;
+    border-radius: 50%;
+    color: @foreground;
+    background: transparent;
+    min-width: 12px;
+    min-height: 12px;
+    transition: all 0.3s cubic-bezier(0.55, -0.68, 0.48, 1.68);
+}
+
+#workspaces button.active {
+    background: @foreground;
+    color: @background;
+    min-width: 50px;
+    border-radius: 20px;
+    padding: 0 10px;
+}
+
+#workspaces button:hover {
+    background: rgba(255, 255, 255, 0.2);
+    color: @foreground;
+    min-width: 45px;
+    border-radius: 20px;
+}
+
+#workspaces button.urgent {
+    background: rgba(235, 77, 75, 0.8);
+    color: @foreground;
+    animation: urgent-glow 1s ease-in-out infinite alternate;
+}
+
+@keyframes urgent-glow {
+    to { background: rgba(235, 77, 75, 0.4); }
+}
+
+/* ══════════════════════════════════════════════════════════
+   STATUS MODULES
+   ══════════════════════════════════════════════════════════ */
+
+#custom-omarchy,
+#custom-cava,
+#custom-way,
+#network,
+#bluetooth,
+#pulseaudio,
+#language,
+#battery,
+#group-tray-expander,
+#tray {
+    background: rgba(0, 0, 0, 0.3);
+    color: @foreground;
+    padding: 0 15px;
+    margin: 10px 5px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+}
+#custom-omarchy:hover,
+#custom-cava:hover,
+#custom-way:hover,
+#network:hover,
+#bluetooth:hover,
+#pulseaudio:hover,
+#language:hover,
+#battery:hover,
+#group-tray-expander:hover,
+#tray:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+#custom-omarchy {
+    font-size: 20px;
+    padding: 0 20px;
+    margin-left: 20px;
+}
+
+#custom-way {
+    margin-right: 15px;
+    font-weight: 800;
+}
+
+#tray {
+    padding: 0 12px;
+}
+
+#tray menu {
+    background: rgba(0, 0, 0, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 8px;
+}
+
+#tray menu menuitem {
+    padding: 6px 12px;
+    border-radius: 8px;
+    color: @foreground;
+    transition: all 0.2s ease;
+}
+
+#tray menu menuitem:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+/* ══════════════════════════════════════════════════════════
+   MODULE STATES
+   ══════════════════════════════════════════════════════════ */
+
+#pulseaudio.muted {
+    color: rgba(255, 255, 255, 0.35);
+}
+
+#network.disconnected {
+    color: rgba(255, 255, 255, 0.35);
+}
+
+#bluetooth.off,
+#bluetooth.disabled {
+    color: rgba(255, 255, 255, 0.35);
+}
+
+/* ══════════════════════════════════════════════════════════
+   BATTERY STATES
+   ══════════════════════════════════════════════════════════ */
+
+#battery.charging {
+    background: rgba(166, 227, 161, 0.25);
+    border: 1px solid rgba(166, 227, 161, 0.4);
+    color: @foreground;
+    animation: charging-glow 2s ease-in-out infinite;
+}
+
+#battery.warning {
+    background: @background;
+    border: 1px solid rgba(249, 226, 175, 0.4);
+    color: @foreground;
+}
+
+#custom-way.timer {
+    background-color: @background;
+    color: @foreground;
+    animation: blink 2s infinite;
+}
+
+#custom-way.pomodoro-work {
+    background-color: @background;
+    color: @foreground;
+}
+
+#custom-way.pomodoro-break {
+    background-color: @background; 
+    color: @foreground;
+}
+
+#custom-way.stopwatch {
+    background-color: @background;
+    color: @foreground;
+}
+#custom-cava {
+    font-size: 12px;
+    padding: 0px 8px;
+    min-width: 80px;
+    letter-spacing: 2px;
+    opacity: 0.9;
+}

@@ -1,0 +1,138 @@
+@import "../omarchy/current/theme/waybar.css";
+
+/* ══════════════════════════════════════════════════════════
+   RESET & BASE
+   ══════════════════════════════════════════════════════════ */
+
+* {
+    border: none;
+    border-radius: 0;
+    font-family: 'Google Sans Display', 'JetBrainsMono Nerd Font', sans-serif;
+    font-weight: bold;
+    font-size: 14px;
+    min-height: 0;
+    padding: 0;
+    margin: 0;
+}
+
+/* ══════════════════════════════════════════════════════════
+   WINDOW
+   ══════════════════════════════════════════════════════════ */
+
+window#waybar {
+    background: transparent;
+}
+
+tooltip {
+    background: @background;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    color: @foreground;
+}
+
+tooltip label {
+    color: @foreground;
+    padding: 5px;
+}
+
+/* ══════════════════════════════════════════════════════════
+   CENTER MODULE
+   ══════════════════════════════════════════════════════════ */
+
+.modules-center {
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 100px;
+    padding: 3px 20px;
+    margin: 5px 0;
+}
+
+/* ══════════════════════════════════════════════════════════
+   WORKSPACES
+   ══════════════════════════════════════════════════════════ */
+
+#workspaces {
+    background: transparent;
+    margin-right: 15px;
+}
+
+#workspaces button {
+    padding: 1px 4px;
+    margin: 4px;
+    border-radius: 50%;
+    color: transparent;
+    background: rgba(255, 255, 255, 0.35);
+    min-width: 10px;
+    min-height: 15px;
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+#workspaces button.active {
+    color: @background;
+    background: @foreground;
+    min-width: 45px;
+    border-radius: 20px;
+    padding: 0 10px;
+}
+
+#workspaces button:hover {
+    background: rgba(255, 255, 255, 0.55);
+}
+
+#workspaces button.urgent {
+    background: #eb4d4b;
+    animation: urgent-pulse 1s ease-in-out infinite alternate;
+}
+
+@keyframes urgent-pulse {
+    to { background: #f9ca24; }
+}
+
+/* ══════════════════════════════════════════════════════════
+   STATUS MODULES
+   ══════════════════════════════════════════════════════════ */
+
+#custom-omarchy,
+#clock,
+#network,
+#bluetooth,
+#pulseaudio,
+#battery,
+#tray {
+    color: @foreground;
+    padding: 0 12px;
+    margin: 0;
+    background: transparent;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+#custom-omarchy:hover,
+#clock:hover,
+#network:hover,
+#bluetooth:hover,
+#pulseaudio:hover,
+#battery:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+}
+
+#custom-omarchy {
+    font-size: 18px;
+}
+
+#tray {
+    margin-left: 10px;
+}
+
+/* ══════════════════════════════════════════════════════════
+   BATTERY STATES
+   ══════════════════════════════════════════════════════════ */
+
+#battery.charging {
+    color: @foreground;
+    animation: charging-blink 2s linear infinite;
+}
+
+@keyframes charging-blink {
+    50% { color: rgba(255, 255, 255, 0.5); }
+}

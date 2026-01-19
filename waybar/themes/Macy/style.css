@@ -1,0 +1,309 @@
+@import "../omarchy/current/theme/waybar.css";
+
+* {
+    all: unset;
+    font-family: "SF Pro Display", "SF Pro Text", "Google Sans Display", "Inter", system-ui, sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+window#waybar {
+    background: transparent;
+    color: @foreground;
+}
+
+window#waybar > box {
+    background: alpha(@background, 0.75);
+    border-radius: 10px;
+    border: 1px solid alpha(@foreground, 0.08);
+    margin: 0;
+    padding: 0 4px;
+}
+
+.modules-left {
+    padding-left: 2px;
+}
+
+.modules-center {
+    padding: 0 8px;
+}
+
+.modules-right {
+    padding-right: 2px;
+}
+
+tooltip {
+    background: alpha(@background, 0.92);
+    border: 1px solid alpha(@foreground, 0.12);
+    border-radius: 8px;
+    padding: 6px 10px;
+}
+
+tooltip label {
+    color: @foreground;
+    font-size: 12px;
+}
+
+label:focus {
+    background: transparent;
+}
+
+button {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+button:hover {
+    background: alpha(@foreground, 0.08);
+    border-radius: 6px;
+}
+
+#custom-omarchy {
+    background: transparent;
+    border-radius: 6px;
+    padding: 0 10px;
+    margin: 3px 0;
+    font-size: 16px;
+    color: @foreground;
+}
+
+#custom-omarchy:hover {
+    background: alpha(@foreground, 0.1);
+}
+
+#custom-separator {
+    color: alpha(@foreground, 0.2);
+    padding: 0 6px;
+    font-size: 12px;
+}
+
+#custom-separator-right {
+    color: alpha(@foreground, 0.15);
+    padding: 0 2px;
+    font-size: 10px;
+}
+
+#window {
+    background: transparent;
+    color: @foreground;
+    font-weight: 600;
+    font-size: 13px;
+    padding: 0 8px;
+    margin: 3px 0;
+}
+
+#workspaces {
+    background: alpha(@foreground, 0.06);
+    border-radius: 8px;
+    padding: 0 6px;
+    margin: 4px 0;
+}
+
+#workspaces button {
+    background: transparent;
+    color: alpha(@foreground, 0.35);
+    padding: 0 5px;
+    margin: 3px 1px;
+    border-radius: 6px;
+    font-size: 11px;
+    min-width: 18px;
+    min-height: 18px;
+    transition: background-color 0.3s ease-in-out, color 0.3s ease-in-out;
+}
+
+#workspaces button:hover {
+    background: alpha(@foreground, 0.1);
+    color: @foreground;
+}
+
+#workspaces button.active {
+    color: @foreground;
+    background: alpha(@foreground, 0.19);
+}
+
+#workspaces button.urgent {
+    color: #ff6b6b;
+    background: alpha(#ff6b6b, 0.15);
+}
+
+#workspaces button.empty {
+    color: alpha(@foreground, 0.2);
+}
+
+#bluetooth,
+#network,
+#pulseaudio,
+#battery,
+#clock {
+    padding: 0 8px;
+    margin: 3px 0;
+    border-radius: 6px;
+    font-size: 14px;
+    color: @foreground;
+}
+
+#bluetooth:hover,
+#network:hover,
+#pulseaudio:hover,
+#battery:hover {
+    background: alpha(@foreground, 0.08);
+}
+
+#clock {
+    font-weight: 500;
+    font-size: 13px;
+    padding: 0 10px;
+}
+
+#clock:hover {
+    background: alpha(@foreground, 0.08);
+}
+
+#battery {
+    font-size: 13px;
+    font-weight: 500;
+}
+
+#battery.warning {
+    color: #ffb347;
+}
+
+#battery.critical {
+    color: #ff6b6b;
+    font-weight: 600;
+}
+
+#battery.charging {
+    color: #69db7c;
+}
+
+#battery.full {
+    color: #69db7c;
+}
+
+#pulseaudio.muted {
+    color: alpha(@foreground, 0.4);
+}
+
+#network.disconnected {
+    color: alpha(@foreground, 0.4);
+}
+
+#network.disabled {
+    color: alpha(@foreground, 0.3);
+}
+
+#bluetooth.off,
+#bluetooth.disabled {
+    color: alpha(@foreground, 0.4);
+}
+
+#bluetooth.connected {
+    color: #74c7ec;
+}
+
+#group-tray-expander {
+    background: alpha(@foreground, 0.05);
+    border-radius: 6px;
+    padding: 0 4px;
+    margin: 4px 6px 4px 2px;
+}
+
+#custom-expand-icon {
+    color: alpha(@foreground, 0.6);
+    font-size: 13px;
+    padding: 0 6px;
+    margin: 2px 0;
+    min-width: 14px;
+}
+
+#custom-expand-icon:hover {
+    color: @foreground;
+}
+
+#tray {
+    margin: 3px 4px 3px 0;
+    padding: 0 4px;
+}
+
+#tray > .passive {
+    -gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+    -gtk-icon-effect: highlight;
+}
+
+#tray menu {
+    background: alpha(@background, 0.95);
+    border: 1px solid alpha(@foreground, 0.1);
+    border-radius: 8px;
+    padding: 4px;
+}
+
+#tray menu menuitem {
+    padding: 4px 8px;
+    border-radius: 4px;
+}
+
+#tray menu menuitem:hover {
+    background: alpha(@foreground, 0.1);
+}
+
+.tray-child {
+    padding: 0 2px;
+}
+
+#custom-update {
+    font-size: 14px;
+    color: #a6e3a1;
+    padding: 0 8px;
+    margin: 3px 4px;
+    border-radius: 6px;
+}
+
+#custom-update:hover {
+    background: alpha(#a6e3a1, 0.15);
+}
+
+#custom-screenrecording-indicator {
+    color: transparent;
+    font-size: 12px;
+    padding: 0;
+    margin: 3px 0;
+    min-width: 0;
+}
+
+#custom-screenrecording-indicator.active {
+    color: #ff6b6b;
+    padding: 0 8px;
+    margin: 3px 4px;
+    background: alpha(#ff6b6b, 0.15);
+    border-radius: 6px;
+    min-width: 60px;
+}
+
+#custom-voxtype {
+    color: transparent;
+    font-size: 14px;
+    padding: 0;
+    margin: 3px 0;
+    min-width: 0;
+}
+
+#custom-voxtype.recording {
+    color: #ff6b6b;
+    padding: 0 8px;
+    margin: 3px 4px;
+    background: alpha(#ff6b6b, 0.15);
+    border-radius: 6px;
+}
+
+#custom-voxtype.transcribing {
+    color: #89b4fa;
+    padding: 0 8px;
+    margin: 3px 4px;
+    background: alpha(#89b4fa, 0.15);
+    border-radius: 6px;
+}
